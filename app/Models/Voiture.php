@@ -15,6 +15,6 @@ class Voiture extends Model
 
     public function employe()
     {
-        return $this->belongsTo(Employe::class);
+        return $this->belongsTo(Employe::class, 'id_emp');
     }
 }

@@ -14,5 +14,18 @@ class Trajet extends Model
         'date_time_arrivee',
     ];
 
-    public function 
+    public function voiture()
+    {
+        return $this->belongsTo(Voiture::class, 'id_voiture');
+    }
+
+    public function campusDepart()
+    {
+        return $this->belongsTo(Campus::class, 'id_campus_depart');
+    }
+
+    public function campusArrivee()
+    {
+        return $this->belongsTo(Campus::class, 'id_campus_arrivee');
+    }
 }
