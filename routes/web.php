@@ -16,3 +16,15 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
+
+// Affiche tous les employés
+Route::get('/Employes', [App\Http\Controllers\EmployeController::class, 'index'])->name('employes.index');
+
+// Affiche un employé spécifique
+Route::get('/Employes/{id}', [App\Http\Controllers\EmployeController::class, 'show'])->name('employes.show');
+
+// Affiche tous les véhicules
+Route::get('/Voitures', [App\Http\Controllers\VehiculeController::class, 'index'])->name('voitures.index');
+
+// Affiche un véhicule spécifique
+Route::get('/Voitures/{id}', [App\Http\Controllers\VehiculeController::class, 'show'])->name('voitures.show');

@@ -17,4 +17,9 @@ class Voiture extends Model
     {
         return $this->belongsTo(Employe::class, 'id_emp');
     }
+
+    public function trajets()
+    {
+        return $this->hasMany(Trajet::class, 'id_voiture');
+    }
 }
