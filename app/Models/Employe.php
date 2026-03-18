@@ -15,38 +15,29 @@ class Employe extends Model
     ];
 
     public function campus()
-    {
-        return $this->hasMany(Campus::class, 'id_campus');
-    }
+{
+    // Utilise la table pivot 'campus_employe' définie dans ton TD1 
+    return $this->belongsToMany(Campus::class, 'campus_employe');
+}
 
-    public function voiture()
-    {
-        return $this->hasMany(Voiture::class, 'id_voiture');
-    }
+public function voitures() // Au pluriel car hasMany 
+{
+    // La clé étrangère dans la table voitures est 'employe_id'
+    return $this->hasMany(Voiture::class, 'id_emp');
+}
 
-    // Compter les voitures d’un employé.
-    public function voitureCount(int $id){
-        return $this->voiture()->where('id_employe', $id)->count();
-    }
+public function countVoitures() {
+    return $this->voitures()->count();
+}
 
-    //Vérifier si l’employé possède des véhicules appartenant à un modèle particulier
-    public function hasVehicleOfType(int $id, string $type){
-        return $this->voiture()->where('id_employe', $id)->where('type', $type)->exists();
-    }
+public function checkModele($modele) {
+    return $this->voitures()->where('modele', $modele)->exists();
+}
 
-    // Retourner un statut à l’employé selon le nombre de véhicules qu’il possède :
-    // - Si aucun véhicule → statut : « Pas conduteur»
-    // - Si au moins 1 véhicule → statut : «Conducteur»
-    // - Si plusieurs véhicules → statut : «Conducteur très actif»
-    public function getStatus(int $id){
-        $count = $this->voitureCount($id);
-        if ($count == 0) {
-            return "Pas conducteur";
-        } elseif ($count == 1) {
-            return "Conducteur";
-        } else {
-            return "Conducteur très actif";
-        }
-    }
+public function getStatut() {
+    $count = $this->countVoitures();
+    if ($count == 0) return "Pas conducteur";
+    return $count > 1 ? "Conducteur très actif" : "Conducteur";
+}
 
 }

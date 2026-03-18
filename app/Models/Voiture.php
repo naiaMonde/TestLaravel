@@ -13,13 +13,17 @@ class Voiture extends Model
         'nb_places',
     ];
 
-    public function employe()
-    {
-        return $this->belongsTo(Employe::class, 'id_emp');
-    }
+    // Fichier : app/Models/Voiture.php
 
-    public function trajets()
-    {
-        return $this->hasMany(Trajet::class, 'id_voiture');
-    }
+public function employe()
+{
+    // La clé étrangère est 'employe_id' 
+    return $this->belongsTo(Employe::class, 'employe_id');
+}
+
+public function trajets()
+{
+    // La clé étrangère dans la table trajets est 'voiture_id'
+    return $this->hasMany(Trajet::class, 'voiture_id');
+}
 }

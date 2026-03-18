@@ -54,8 +54,8 @@ class EmployeController extends Controller
     public function show($id)
     {
         $employe = Employe::findorFail($id);
-        $voiture = $employe->voiture();
-        $nbVoitures = $employe->voitureCount($id);
+        $voiture = $employe->voitures();
+        $nbVoitures = $employe->countVoitures($id);
         return [$employe, $voiture, $nbVoitures];
     }
 

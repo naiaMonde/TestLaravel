@@ -40,7 +40,7 @@ class VehiculeController extends Controller
             'marque' => 'required|string',
             'modele' => 'required|string',
             'type' => 'required|string',
-            'id_employe' => 'required|integer|exists:employes,id',
+            'id_emp' => 'required|integer|exists:employes,id',
         ]);
 
         Voiture::create($newVoiture);
@@ -83,7 +83,7 @@ class VehiculeController extends Controller
             'marque' => 'required|string',
             'modele' => 'required|string',
             'type' => 'required|string',
-            'id_employe' => 'required|integer|exists:employes,id',
+            'id_emp' => 'required|integer|exists:employes,id',
         ]);
 
         $voiture->update($updatedVoiture);
