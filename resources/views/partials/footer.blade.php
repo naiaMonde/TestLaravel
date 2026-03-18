@@ -1,3 +1,3 @@
-<footer>
-    <p>Ceci est un footer</p>
+<footer class="fixed-bottom bg-dark">
+    <h3 class="text-light" >Ceci est un footer</h3>
 </footer>
