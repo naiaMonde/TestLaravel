@@ -54,8 +54,9 @@ class EmployeController extends Controller
      */
     public function show($id)
     {
-        $employe    = Employe::findOrFail($id);
+        $employe  = Employe::findOrFail($id);
         $voitures   = $employe->voiture()->get();
+        
         $nbVoitures = $employe->voitureCount($id);
 
         return view('employes.show', compact('employe', 'voitures', 'nbVoitures'));

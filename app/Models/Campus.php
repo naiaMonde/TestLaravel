@@ -8,9 +8,12 @@ use Illuminate\Database\Eloquent\Model;
 class Campus extends Model
 {
     use HasFactory;
+protected $table = 'campus'; // force le nom de la table
+
     protected $fillable = [
-        'nom',
-        'adresse',
+        'description',
+        'email',
+        'type',
     ];
 
     public function employe()

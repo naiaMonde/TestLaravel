@@ -16,31 +16,30 @@ class Employe extends Model
 
     public function campus()
     {
-        return $this->hasMany(Campus::class, 'id_campus');
+        return $this->belongsToMany(Campus::class, 'frequentes', 'id_emp', 'id_campus');
     }
 
     public function voiture()
-{
-    // 'id_emp' = nom réel de la colonne dans la table voitures
-    return $this->hasMany(Voiture::class, 'id_emp');
-}
+    {
+        // 'id_emp' = nom réel de la colonne dans la table voitures
+        return $this->hasMany(Voiture::class, 'id_emp');
+    }
 
-public function voitureCount(int $id)
-{
-    return $this->voiture()->count();
-}
+    public function voitureCount(int $id)
+    {
+        return $this->voiture()->count();
+    }
 
-public function hasVehicleOfType(int $id, string $type)
-{
-    return $this->voiture()->where('type', $type)->exists();
-}
+    public function hasVehicleOfType(int $id, string $type)
+    {
+        return $this->voiture()->where('type', $type)->exists();
+    }
 
-public function getStatus(int $id)
-{
-    $count = $this->voitureCount($id);
-    if ($count == 0)      return "Pas conducteur";
-    elseif ($count == 1)  return "Conducteur";
-    else                  return "Conducteur très actif";
-}
-
+    public function getStatus(int $id)
+    {
+        $count = $this->voitureCount($id);
+        if ($count == 0)      return "Pas conducteur";
+        elseif ($count == 1)  return "Conducteur";
+        else                  return "Conducteur très actif";
+    }
 };

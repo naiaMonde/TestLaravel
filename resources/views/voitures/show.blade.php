@@ -3,6 +3,13 @@
 @section('title', 'Détail Employé')
 
 @section('content')
+
+@if(session('bus_warning'))
+    <div class="alert alert-danger fw-bold">
+        {{ session('bus_warning') }}
+    </div>
+@endif
+
 <div class="container">
     <h1>Voitures {{ $voiture->modele }}</h1>
     <p>id : {{ $voiture->id }}</p>

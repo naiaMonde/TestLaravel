@@ -28,3 +28,18 @@ Route::get('/Voitures', [App\Http\Controllers\VehiculeController::class, 'index'
 
 // Affiche un véhicule spécifique
 Route::get('/Voitures/{id}', [App\Http\Controllers\VehiculeController::class, 'show'])->name('voiture.show');
+
+Route::get('/Employes/{id}', [App\Http\Controllers\EmployeController::class, 'show'])
+    ->middleware('employe.has.voiture')
+    ->name('employes.show');
+
+Route::get('/Employes/{id}/ajouter-voiture', [App\Http\Controllers\VehiculeController::class, 'createForEmploye'])
+    ->name('voitures.create.for.employe');
+
+Route::get('/Employes/{id}', [App\Http\Controllers\EmployeController::class, 'show'])
+    ->middleware(['employe.has.campus', 'employe.has.voiture'])
+    ->name('employes.show');
+
+Route::get('/Voitures/{id}', [App\Http\Controllers\VehiculeController::class, 'show'])
+    ->middleware('voiture.places')
+    ->name('voitures.show');

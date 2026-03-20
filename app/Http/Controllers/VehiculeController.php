@@ -58,7 +58,7 @@ class VehiculeController extends Controller
         $employe = $voiture->employe()->get();
 
 
-        return view('voitures.show', compact('voiture','employe'));
+        return view('voitures.show', compact('voiture', 'employe'));
     }
 
     /**
@@ -103,4 +103,12 @@ class VehiculeController extends Controller
         $voiture = Voiture::findOrFail($id);
         $voiture->delete();
     }
+
+    // Ajoute une voiture pour un Employe
+    public function createForEmploye($id)
+    {
+        $employe = \App\Models\Employe::findOrFail($id);
+        return view('voitures.create_for_employe', compact('employe'));
+    }
+
 }

@@ -2,6 +2,10 @@
 
 @section('title', 'Liste des Employés')
 
+@if(session('error'))
+    <div class="alert alert-danger">{{ session('error') }}</div>
+@endif
+
 @section('content')
     <div class="container">
         <h1>Liste des Employés</h1>
@@ -11,7 +15,7 @@
                 <th>ID</th>
                 <th>Nom</th>
                 <th>Email</th>
-                <th>Action</th>
+                <th>Info du conducteur</th>
             </tr>
         </thead>
         <tbody>

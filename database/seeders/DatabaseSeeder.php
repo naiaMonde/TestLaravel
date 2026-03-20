@@ -13,9 +13,10 @@ class DatabaseSeeder extends Seeder
      */
     public function run()
     {
-        // \App\Models\User::factory(10)->create();
         $this->call([
-            Employe::class
+            Employe::class,      // seeders déjà existant
+            CampusSeeder::class, // nouveau
+            FrequenteSeeder::class, // nouveau
         ]);
     }
 }
