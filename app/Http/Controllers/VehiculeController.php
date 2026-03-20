@@ -55,7 +55,10 @@ class VehiculeController extends Controller
     public function show($id)
     {
         $voiture = Voiture::findOrFail($id);
-        return $voiture;
+        $employe = $voiture->employe()->get();
+
+
+        return view('voitures.show', compact('voiture','employe'));
     }
 
     /**

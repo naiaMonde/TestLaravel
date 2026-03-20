@@ -11,7 +11,7 @@
                 <th>ID</th>
                 <th>Nom</th>
                 <th>Email</th>
-                <th>Poste</th>
+                <th>Action</th>
             </tr>
         </thead>
         <tbody>
@@ -20,7 +20,9 @@
                     <td>{{ $employe->id }}</td>
                     <td>{{ $employe->nom }}</td>
                     <td>{{ $employe->email }}</td>
-                    <td>{{ $employe->poste }}</td>
+                    <td>
+                        <a href="{{ route('employes.show', $employe->id) }}" class="btn btn-primary">Voir</a>
+                    </td>
                 </tr>
             @endforeach
         </tbody>

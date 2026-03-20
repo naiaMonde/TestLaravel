@@ -27,4 +27,4 @@ Route::get('/Employes/{id}', [App\Http\Controllers\EmployeController::class, 'sh
 Route::get('/Voitures', [App\Http\Controllers\VehiculeController::class, 'index'])->name('voitures.index');
 
 // Affiche un véhicule spécifique
-Route::get('/Voitures/{id}', [App\Http\Controllers\VehiculeController::class, 'show'])->name('voitures.show');
+Route::get('/Voitures/{id}', [App\Http\Controllers\VehiculeController::class, 'show'])->name('voiture.show');

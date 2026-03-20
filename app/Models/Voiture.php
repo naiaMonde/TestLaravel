@@ -15,7 +15,7 @@ class Voiture extends Model
 
     public function employe()
     {
-        return $this->belongsTo(Employe::class, 'id_emp');
+        return $this->belongsTo(Employe::class, 'id_emp'); // déjà bon dans ton fichier
     }
 
     public function trajets()

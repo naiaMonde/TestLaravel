@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use App\Models\Employe;
 
 use Illuminate\Http\Request;
@@ -53,10 +54,11 @@ class EmployeController extends Controller
      */
     public function show($id)
     {
-        $employe = Employe::findorFail($id);
-        $voiture = $employe->voiture();
+        $employe    = Employe::findOrFail($id);
+        $voitures   = $employe->voiture()->get();
         $nbVoitures = $employe->voitureCount($id);
-        return [$employe, $voiture, $nbVoitures];
+
+        return view('employes.show', compact('employe', 'voitures', 'nbVoitures'));
     }
 
     /**
@@ -100,5 +102,4 @@ class EmployeController extends Controller
         $employe = Employe::findOrFail($id);
         $employe->delete();
     }
-
 }
