@@ -1,0 +1,456 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "API Covoiturage",
+        "description": "Gestion des employés, voitures et trajets de covoiturage",
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "/api"
+        }
+    ],
+    "paths": {
+        "/employes": {
+            "get": {
+                "tags": [
+                    "Employés"
+                ],
+                "summary": "Liste tous les employés",
+                "description": "Retourne tous les employés en base.",
+                "operationId": "2068a81d3e6e2337b43f64a19f581ab8",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Employe"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Employés"
+                ],
+                "summary": "Créer un employé",
+                "description": "Crée un nouvel employé après validation des champs obligatoires.\nL'email doit être unique en base.",
+                "operationId": "0771ae5342ea743a8d88aacd62ccf54d",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/EmployeRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Employé créé avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Employe"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Champs manquants ou email déjà utilisé"
+                    }
+                }
+            }
+        },
+        "/employes/{id}": {
+            "get": {
+                "tags": [
+                    "Employés"
+                ],
+                "summary": "Afficher un employé",
+                "description": "Cherche un employé par son ID — renvoie 404 s'il n'existe pas.",
+                "operationId": "e587c15ea5d8832d2d5f6874962bd36a",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Employé trouvé",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Employe"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Cet employé n'existe pas"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Employés"
+                ],
+                "summary": "Modifier un employé",
+                "description": "Met à jour les infos d'un employé existant.\nOn vérifie que l'email reste unique, en excluant l'employé lui-même.",
+                "operationId": "c910ef8aa10cc88155f3ee5e90d15e48",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/EmployeRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Employé mis à jour",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Employe"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Cet employé n'existe pas"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Employés"
+                ],
+                "summary": "Supprimer un employé",
+                "description": "Supprime définitivement un employé.\nLes voitures liées seront aussi supprimées (cascade en base).",
+                "operationId": "f0145328b78f9442ef5ab762ff1b344b",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Supprimé, rien à retourner"
+                    },
+                    "404": {
+                        "description": "Cet employé n'existe pas"
+                    }
+                }
+            }
+        },
+        "/voitures": {
+            "get": {
+                "tags": [
+                    "Voitures"
+                ],
+                "summary": "Liste toutes les voitures",
+                "description": "Retourne toutes les voitures avec l'employé propriétaire inclus.",
+                "operationId": "066d1a963ecbdf7bb9af1c2c865f2ade",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Voiture"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Voitures"
+                ],
+                "summary": "Créer une voiture",
+                "description": "Enregistre une nouvelle voiture rattachée à un employé existant.",
+                "operationId": "e3e1eae14f4d368eeeace4e292e742f6",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/VoitureRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Voiture créée",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Voiture"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Données invalides ou employé introuvable"
+                    }
+                }
+            }
+        },
+        "/voitures/{id}": {
+            "get": {
+                "tags": [
+                    "Voitures"
+                ],
+                "summary": "Afficher une voiture",
+                "description": "Affiche une voiture avec les détails de son propriétaire.",
+                "operationId": "4bcb7bbbdcf0543701a53ddf9eec877f",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Voiture trouvée",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Voiture"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Cette voiture n'existe pas"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Voitures"
+                ],
+                "summary": "Modifier une voiture",
+                "description": "Modifie les infos d'une voiture — on peut aussi changer le propriétaire.",
+                "operationId": "77ebf3657eaa4da7273a1e9fd8d76963",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/VoitureRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Voiture mise à jour",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Voiture"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Cette voiture n'existe pas"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Voitures"
+                ],
+                "summary": "Supprimer une voiture",
+                "description": "Supprime une voiture. Les trajets associés seront aussi supprimés en cascade.",
+                "operationId": "928a54a3bf032f3056c149b9002f49f2",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Supprimée, rien à retourner"
+                    },
+                    "404": {
+                        "description": "Cette voiture n'existe pas"
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "Employe": {
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "nom": {
+                        "type": "string",
+                        "example": "Dupont"
+                    },
+                    "prenom": {
+                        "type": "string",
+                        "example": "Jean"
+                    },
+                    "email": {
+                        "type": "string",
+                        "example": "jean.dupont@gmail.com"
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "example": "2026-01-15T10:00:00Z"
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "example": "2026-01-15T10:00:00Z"
+                    }
+                },
+                "type": "object"
+            },
+            "EmployeRequest": {
+                "required": [
+                    "nom",
+                    "prenom",
+                    "email"
+                ],
+                "properties": {
+                    "nom": {
+                        "type": "string",
+                        "example": "Dupont"
+                    },
+                    "prenom": {
+                        "type": "string",
+                        "example": "Jean"
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "example": "jean.dupont@gmail.com"
+                    }
+                },
+                "type": "object"
+            },
+            "Voiture": {
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "modele": {
+                        "type": "string",
+                        "example": "Peugeot 308"
+                    },
+                    "nb_places": {
+                        "type": "integer",
+                        "example": 5
+                    },
+                    "id_emp": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "example": "2026-01-15T10:00:00Z"
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "example": "2026-01-15T10:00:00Z"
+                    }
+                },
+                "type": "object"
+            },
+            "VoitureRequest": {
+                "required": [
+                    "modele",
+                    "nb_places",
+                    "id_emp"
+                ],
+                "properties": {
+                    "modele": {
+                        "type": "string",
+                        "example": "Peugeot 308"
+                    },
+                    "nb_places": {
+                        "type": "integer",
+                        "example": 5
+                    },
+                    "id_emp": {
+                        "type": "integer",
+                        "example": 1
+                    }
+                },
+                "type": "object"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Employés",
+            "description": "Employés"
+        },
+        {
+            "name": "Voitures",
+            "description": "Voitures"
+        }
+    ]
+}
